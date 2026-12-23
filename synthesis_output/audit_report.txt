@@ -1,0 +1,139 @@
+==============================================================================
+UNIFIED PIPELINE SYNTHESIS & AUDIT REPORT (Phases 1-9)
+Project Plan: 73/142/XIRA3/neuro/P005
+Generated   : 2026-12-22 20:49:02
+Root dir    : C:\Users\Adam Solaris\Desktop\workstation\73\142\XIRA3\Neuro\XIRA3_P001\nm-frameshift-project
+Bootstrap   : 10000 gene-cluster resamples (seed=42)
+==============================================================================
+
+[1] PHASE 1 — GENE INVENTORY & CURATION COMPLETENESS
+  gene_inventory.csv rows       : 1327 (unique symbols: 1327)
+  Groups (A/B/C)                : {'A': 919, 'B': 379, 'C': 29}
+  mechanism_tag_manual          : {'uncurated': 1314, 'LoF-established': 9, 'LoF-compatible': 4}
+  mechanism_tag_status          : {'NEEDS-CURATION': 1314, 'prefilled-priority': 13}
+  group × mechanism_tag_manual  : {('A', 'LoF-compatible'): 4, ('A', 'LoF-established'): 9, ('A', 'uncurated'): 906, ('B', 'uncurated'): 379, ('C', 'uncurated'): 29}
+  disease_category_manual filled: 0/1327 (by group: {})
+  inheritance_manual filled     : 0/1327 (by group: {})
+  is_protocol_priority=Y count  : 13 (CAPN3, COL6A1, COL6A2, COL6A3, DMD, DYSF, FKRP, LMNA, NEB, NTRK1, RYR1, SELENON, TTN)
+
+[2] PHASE 2 — TRANSCRIPT REFERENCE DATABASE
+  transcript_reference.csv rows : 18779 across 882 genes
+  Phase 2 genes by group        : {'A': 882}
+  Genes with MANE Select        : 881 | canonical fallback: 1
+  mane_status counts            : {'MANE_Select': 881, 'MANE_Plus_Clinical': 30}
+  cds_incomplete=Y transcripts  : 0
+  Group A in P1 missing from P2 : 37 (sample: MT-ATP6, MT-ATP8, MT-CO1, MT-CO2, MT-CO3, MT-CYB, MT-ND1, MT-ND2, MT-ND3, MT-ND4, MT-ND4L, MT-ND5, MT-ND6, MT-RNR1, MT-TA)
+
+[3] PHASE 3 — VARIANT REGISTRY & CLINVAR/GNOMAD COVERAGE
+  variant_registry.csv unique   : 89531
+  clinvar_unparsed.csv rows     : 194
+  gnomad_frameshift unique keys : 56783
+
+[4] PHASE 4 — MAPPING & SKIPPED VARIANTS
+  phase4 gene_summary genes     : 882
+  phase4 variant_summary rows   : 89588 (unique (g,vk): 89588; genes: 882)
+  phase4 variant_summary groups : {'A': 89588}
+  phase4 skipped_variants rows  : 0 | reasons={}
+
+[5] PHASE 4b & PHASE 9 A1 — CLEAN FRAMESHIFTS & RECONCILIATION
+  variant_clean_summary rows    : 89588 (genes: 882; clean_fs>0: 88143)
+  MANE-fs rows (frameshift)     : 83018 across 879 genes
+  P4 genes missing in P4b       : []
+  P4b genes missing in MANE-fs  : ['ORAI1', 'SELENON', 'VMA21']
+  A1 restricted_disc (all)      : {'N': 84674, 'NA': 4656, 'Y': 258}
+  A1 restricted_disc (MANE-fs)  : {'N': 82025, 'Y': 194, 'NA': 799}
+  A1 isoform_disc (MANE-fs)     : {'N': 48096, 'Y': 34202, 'NA': 720}
+  A1 mitigation_cds_level (MFS) : {'N': 82968, 'Y': 50}
+  A1 nmd_class (MANE-fs)        : {'NMD_escape': 14839, 'NMD_predicted': 67943, 'unresolved': 236}
+  A1 nmd_disc_restricted (MFS)  : {'N': 70712, 'Y': 11295, 'NA': 1011}
+  A1 token combos (top 15)      : [('NONE', 48865), ('exon_absent', 24859), ('utr_exon', 5294), ('exon_absent+utr_exon', 3604), ('boundary+exon_absent', 163), ('boundary', 135), ('boundary+utr_exon', 26), ('boundary+exon_absent+utr_exon', 22), ('inframe', 14), ('inframe+utr_exon', 13), ('exon_absent+inframe', 13), ('exon_absent+inframe+utr_exon', 10)]
+  A1 individual tokens          : {'exon_absent': 28671, 'utr_exon': 8969, 'boundary': 346, 'inframe': 50}
+  A1 ISO vs TOKEN mismatch rows : 49 (explains 34,202 vs 34,153 delta!)
+  exon_class_distribution.csv   : [{'exon_class': 'alternative', 'n_variants_with_clean_frameshift': '33289'}, {'exon_class': 'constitutive', 'n_variants_with_clean_frameshift': '54854'}]
+
+[6] EXACT DELTA RECONCILIATION (A4 -298 MFS_n, -692 codV, Stage 7 drop)
+  Phase 9 A4 sums               : exonV=89113, codV=88896, MFS_n=82720, L3=13
+  Delta MFS_n (P4b - A4)        : 298
+  Delta codV  (P4b vcs - A4)    : 692
+  P4b MANE-fs NOT in p6 gene_sum: 0 ({})
+  P4b MANE-fs NOT in p6 vra(g,v): 381 (top genes: [('MTMR2', 25), ('TMEM5', 10), ('SPTLC1', 7), ('POGLUT1', 7), ('RMND1', 7), ('MFF', 7), ('SPTSSA', 5), ('KPNA3', 5), ('DYNC1H1', 5), ('FXR1', 5)])
+  P4b MANE-fs NOT in p1 inv     : 0 ({})
+  P4b vcs NOT in p6 vra(g,vk)   : 695
+  Stage 7 rows=35 | cands=13 | domain_status={'intact': 21, 'disrupted': 14}
+  Stage 7 not_entirely_in_ref   : 0 in CSV / 1 pre-write missing ([])
+  L2_prim & MFS=Y absent in P7  : 1 ([('GUSB', '7:65979490:G:GTAAAC', 'GUSB|alt_acceptor|65979386-65979555|right:65979477')])
+  Stage 7 L3 unique (g,vk)=13 | genes={'ADAR': 4, 'PPFIBP1': 3, 'SPEG': 3, 'INPP4A': 2, 'OTOF': 1}
+
+[7] RQ2 / H2 — CONSTITUTIVE VS. ALTERNATIVE EXONS (MANE-fs, CLUSTER BOOTSTRAP)
+  [alternative   ] genes=791 n_MFS=28832 | iso_disc=100.00% (100.00%–100.00%) | rest_disc=0.33% (0.25%–0.42%) | nmd_disc=20.77% (18.29%–23.25%) | skip_gp=22.36% (17.37%–28.93%) | L2_comp=5.63% (4.69%–6.64%) | L3=13/28832
+  [constitutive  ] genes=845 n_MFS=54186 | iso_disc=9.91% (7.92%–12.19%) | rest_disc=0.18% (0.13%–0.25%) | nmd_disc=9.79% (8.17%–11.56%) | skip_gp=0.00% (0.00%–0.00%) | L2_comp=0.00% (0.00%–0.00%) | L3=0/54186
+
+[8] RQ3 / H3 — NMD MATRIX & 50-55 nt BOUNDARY SENSITIVITY
+  nmd_matrix.csv streamed rows  : 1227513
+  Unique (g,vk) with NMD calls  : 87874 | switching NMD_pred<->escape across tx: 11462
+  50-55 nt gray zone (all tx)   : {'NMD_predicted': 3413, 'NMD_escape': 1020}
+  50-55 nt gray zone (MANE-sel) : {'NMD_predicted': 133, 'NMD_escape': 58}
+  MANE-select dist bins         : {'0-49_nt': 1782, '50-55_nt_gray_zone': 191, '56-100_nt': 1447, '>100_nt': 66363}
+  Top MANE-sel (pred, reason)   : [(('NMD_escape', 'variant_in_last_coding_exon'), 6168), (('NMD_escape', 'stop_in_3utr_readthrough'), 3260), (('NMD_escape', 'ptc_in_last_coding_exon'), 1951), (('NMD_escape', 'ptc_within_50nt_of_last_junction'), 1840), (('NMD_escape', 'single_coding_exon'), 1620), (('unresolved', 'no_stop_in_remaining_mrna(nonstop_decay_candidate)'), 236), (('NMD_predicted', 'ptc_638nt_upstream_of_last_junction'), 92), (('NMD_predicted', 'ptc_452nt_upstream_of_last_junction'), 90), (('NMD_predicted', 'ptc_139nt_upstream_of_last_junction'), 87), (('NMD_predicted', 'ptc_1584nt_upstream_of_last_junction'), 87)]
+
+[9] STAGE 3 — CLINVAR SIGNIFICANCE & REVIEW-STAR SENSITIVITY (MANE-fs)
+  [significance_bucket=Benign_LB     ] genes= 34 n_MFS=   78 | iso_disc=26.92% (11.11%–51.85%) | rest_disc=0.00% (0.00%–0.00%) | L3=0
+  [significance_bucket=Conflicting   ] genes=272 n_MFS=  702 | iso_disc=46.30% (38.58%–53.18%) | rest_disc=0.57% (0.12%–1.28%) | L3=0
+  [significance_bucket=Other_ClinVar ] genes= 40 n_MFS=   99 | iso_disc=42.42% (28.77%–57.69%) | rest_disc=0.00% (0.00%–0.00%) | L3=0
+  [significance_bucket=Pathogenic_LP ] genes=677 n_MFS=36456 | iso_disc=36.59% (29.75%–45.42%) | rest_disc=0.17% (0.11%–0.24%) | L3=1
+  [significance_bucket=VUS           ] genes=610 n_MFS= 3873 | iso_disc=43.43% (37.88%–49.34%) | rest_disc=0.26% (0.10%–0.46%) | L3=0
+  [significance_bucket=non_clinvar   ] genes=873 n_MFS=41810 | iso_disc=44.95% (41.69%–48.39%) | rest_disc=0.28% (0.22%–0.37%) | L3=12
+  [review_star_tier=0_1star       ] genes=787 n_MFS=32675 | iso_disc=37.29% (31.27%–45.12%) | rest_disc=0.18% (0.13%–0.25%) | L3=0
+  [review_star_tier=2star_plus    ] genes=534 n_MFS= 8529 | iso_disc=37.77% (29.80%–47.79%) | rest_disc=0.19% (0.09%–0.31%) | L3=1
+  [review_star_tier=none_or_na    ] genes=873 n_MFS=41814 | iso_disc=44.95% (41.63%–48.39%) | rest_disc=0.28% (0.22%–0.36%) | L3=12
+
+[10] PHASE 6b — GTEx v11 TIER × MFS=Y/N CHECK
+  L2_compact|MFS=N         n=  266 | sup= 238 | low=   0 | trace=  6 | nim=  22
+  L2_compact|MFS=Y         n= 1624 | sup= 126 | low=  95 | trace= 88 | nim=1315
+  L2_compact|all           n= 1890 | sup= 364 | low=  95 | trace= 94 | nim=1337
+  L2_mane|MFS=N            n=  234 | sup= 229 | low=   0 | trace=  5 | nim=   0
+  L2_mane|MFS=Y            n=    3 | sup=   3 | low=   0 | trace=  0 | nim=   0
+  L2_mane|all              n=  237 | sup= 232 | low=   0 | trace=  5 | nim=   0
+  L2_primary|MFS=N         n=  238 | sup= 232 | low=   0 | trace=  5 | nim=   1
+  L2_primary|MFS=Y         n=   36 | sup=  15 | low=   1 | trace=  4 | nim=  16
+  L2_primary|all           n=  274 | sup= 247 | low=   1 | trace=  9 | nim=  17
+  L2_raw|all               n= 7363 | sup=1731 | low= 451 | trace=1607 | nim=3574
+  skip_gp_wt_ok|MFS=N      n= 2672 | sup=1085 | low=1328 | trace=193 | nim=  66
+  skip_gp_wt_ok|MFS=Y      n= 6448 | sup=3067 | low= 941 | trace=741 | nim=1699
+  skip_gp_wt_ok|all        n= 9120 | sup=4152 | low=2269 | trace=934 | nim=1765
+  skip_mane_wt_ok|MFS=N    n= 2448 | sup=1034 | low=1246 | trace=164 | nim=   4
+  skip_mane_wt_ok|MFS=Y    n=   83 | sup=  74 | low=   7 | trace=  2 | nim=   0
+  skip_mane_wt_ok|all      n= 2531 | sup=1108 | low=1253 | trace=166 | nim=   4
+
+[11] STAGE 8 (S1, DECOUPLED) — SPLICEAI INTEGRATION STATUS
+  Loaded SpliceAI CSVs          : ['spliceai_predictions.csv']
+  Unique (g,vk) scored          : 0 | unique vk: 35
+  SpliceAI >=0.2 × GTEx status  : {}
+  SpliceAI >=0.2 × Stage7 L3    : {}
+
+[12] PROTOCOL PRIORITY GENES (Project Plan Sec. 6.3)
+  CAPN3    grp=A P2=Y tx=35 P4n=  248 P4b=  248 MFS=  223 P6cod=  248 L3=0
+  COL6A1   grp=A P2=Y tx= 6 P4n=  117 P4b=  117 MFS=  116 P6cod=  117 L3=0
+  COL6A2   grp=A P2=Y tx=46 P4n=  206 P4b=  206 MFS=  169 P6cod=  206 L3=0
+  COL6A3   grp=A P2=Y tx=18 P4n=  182 P4b=  182 MFS=  176 P6cod=  182 L3=0
+  DMD      grp=A P2=Y tx=40 P4n=  889 P4b=  889 MFS=  866 P6cod=  883 L3=0
+  DYSF     grp=A P2=Y tx=20 P4n=  509 P4b=  509 MFS=  496 P6cod=  503 L3=0
+  FKRP     grp=A P2=Y tx=34 P4n=  134 P4b=  134 MFS=  132 P6cod=  134 L3=0
+  LMNA     grp=A P2=Y tx=39 P4n=  214 P4b=  214 MFS=  191 P6cod=  212 L3=0
+  NEB      grp=A P2=Y tx=14 P4n= 1347 P4b= 1347 MFS= 1342 P6cod= 1346 L3=0
+  NTRK1    grp=A P2=Y tx= 7 P4n=  145 P4b=  145 MFS=  135 P6cod=  140 L3=0
+  RYR1     grp=A P2=Y tx= 5 P4n=  543 P4b=  543 MFS=  540 P6cod=  538 L3=0
+  SELENON  grp=A P2=Y tx= 4 P4n=  102 P4b=  102 MFS=    0 P6cod=  102 L3=0
+  TTN      grp=A P2=Y tx=15 P4n= 5088 P4b= 5088 MFS= 4813 P6cod= 5084 L3=0
+
+[13] WRITTEN OUTPUTS (C:\Users\Adam Solaris\Desktop\workstation\73\142\XIRA3\Neuro\XIRA3_P001\nm-frameshift-project\synthesis_output)
+  master_variant_synthesis.csv  : 89588 rows
+  - S12_predicted_vs_observed_splicing.csv
+  - S1_gene_inventory_enriched.csv
+  - S_priority_genes_profile.csv
+  - S_reconciliation_deltas.csv
+  - S_rq2_h2_exon_class_stratified.csv
+  - S_rq3_h3_nmd_sensitivity.csv
+  - S_srl_top_candidates.csv
+  - S_stage3_clinvar_strata.csv
+  - master_variant_synthesis.csv

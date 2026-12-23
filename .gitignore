@@ -1,0 +1,19 @@
+# Large raw data & intermediate outputs
+phase*_output/
+synthesis_output/master_variant_synthesis.csv
+*.vcf
+*.vcf.gz
+*.tbi
+*.bam
+*.bed
+*.bedGraph
+*.gct
+*.gct.gz
+
+# Backups, caches & archives
+*.bak
+__pycache__/
+*.pyc
+*.zip
+.DS_Store
+Thumbs.db
