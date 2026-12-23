@@ -2,7 +2,7 @@
 
 > **Status: Active Research Project**
 > **Principal Researcher:** Hamza Abdullah ([terminalbio](https://terminalbio.com))
-> **Affiliation:** Master of Biomedical Science (Genetic Counseling), Universitas YARSI, Jakarta, Indonesia
+> **Affiliation:** M.Biomedis (Genetic Counseling), Universitas YARSI, Jakarta, Indonesia
 
 ---
 
